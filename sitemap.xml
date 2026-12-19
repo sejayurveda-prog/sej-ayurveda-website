@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SEJ Ayurveda sitemap — updated 2026-12-17 (SEO add-on).
+     Every URL below was re-checked live and returns HTTP 200.
+     The previous version listed wrong forms (/privacy, /terms, /refund,
+     /eczema, /acne, /fungal-infections) that were never verified — those
+     are fixed here to their real paths (/pages/legal/*, /pages/vlog/*).
+     /pages/vlog/scalp is NOT listed (404 — page does not exist yet). -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://sejayurveda.in/</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://sejayurveda.in/pages/diseases/</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://sejayurveda.in/pages/kits/</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://sejayurveda.in/pages/consultation/</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://sejayurveda.in/pages/reviews/</loc><lastmod>2026-12-17</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://sejayurveda.in/pages/vlog/</loc><lastmod>2026-12-17</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://sejayurveda.in/pages/legal/about</loc><lastmod>2026-12-17</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://sejayurveda.in/pages/legal/privacy</loc><lastmod>2026-12-17</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://sejayurveda.in/pages/legal/terms</loc><lastmod>2026-12-17</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://sejayurveda.in/pages/legal/refund</loc><lastmod>2026-12-17</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://sejayurveda.in/pages/diseases/leucoderma</loc><lastmod>2026-12-17</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://sejayurveda.in/pages/vlog/psoriasis</loc><lastmod>2026-12-17</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://sejayurveda.in/pages/vlog/eczema</loc><lastmod>2026-12-17</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://sejayurveda.in/pages/vlog/acne</loc><lastmod>2026-12-17</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://sejayurveda.in/pages/vlog/fungal-infections</loc><lastmod>2026-12-17</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
+</urlset>
