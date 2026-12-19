@@ -1,0 +1,32 @@
+<!-- SEJ Ayurveda chatbot widget fragment.
+     Loaded into #seju-chatbot on the homepage by fetch("chatbot/chatbot.html").
+     Must stay a fragment (no <html>/<head>/<body> tags) so its styles never
+     leak onto the page. Uses chatbot.css classes and chatbot.js functions. -->
+<div class="seju-chat-btn" onclick="toggleChat()" title="Chat with SEJ Ayurveda">&#128172;</div>
+
+<div class="seju-chatbox" id="sejuChat">
+  <div class="seju-header">
+    <div class="avatar">&#127807;</div>
+    <div class="title">
+      <h4>SEJ Ayurveda</h4>
+      <span>Online &middot; typically replies quickly</span>
+    </div>
+    <button class="close-btn" onclick="toggleChat()" aria-label="Close chat">&times;</button>
+  </div>
+
+  <div class="seju-body" id="chatBody">
+    <div class="msg bot">Namaste 🙏 Main SEJ Ayurveda se hoon. Aapko kis skin problem ke baare me salah chahiye?</div>
+    <div class="quick-replies">
+      <button onclick="quickReply('Psoriasis')">Psoriasis</button>
+      <button onclick="quickReply('Vitiligo')">Vitiligo</button>
+      <button onclick="quickReply('Eczema')">Eczema</button>
+      <button onclick="quickReply('Acne')">Acne</button>
+      <button onclick="quickReply('Fungal Infection')">Fungal Infection</button>
+    </div>
+  </div>
+
+  <div class="seju-input">
+    <input type="text" id="userInput" placeholder="Type your message..." onkeydown="if(event.key==='Enter')sendMessage()" />
+    <button onclick="sendMessage()" aria-label="Send">&#10148;</button>
+  </div>
+</div>

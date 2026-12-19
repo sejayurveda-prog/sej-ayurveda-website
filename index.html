@@ -2049,10 +2049,11 @@
 
 <script>
   fetch("chatbot/chatbot.html")
-    .then(res => res.text())
+    .then(res => { if (!res.ok) throw new Error("chatbot not found"); return res.text(); })
     .then(data => {
       document.getElementById("seju-chatbot").innerHTML = data;
-    });
+    })
+    .catch(() => { /* chatbot stays hidden; never inject an error page */ });
 </script>
 
 <script src="chatbot/chatbot.js"></script>
