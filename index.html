@@ -1843,24 +1843,35 @@
             if (!samasya) { msg.textContent = 'Kripya apni samasya chunein.'; msg.classList.add('error'); return; }
             btn.disabled = true;
             btn.textContent = 'Bhej rahe hain...';
+            // TODO(Sumit): price confirm karo - backend audio 300 / video 500 batata hai, verify nahi hua, isliye form me price nahi dikhaya.
+            var backendOk = false, emailOk = false;
             try {
-                // TODO(Sumit): price confirm karo - backend audio 300 / video 500 batata hai, verify nahi hua, isliye form me price nahi dikhaya.
                 var res = await fetch('https://sej-ayurveda-backend.onrender.com/api/consultation', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ name: naam, phone: mobile, consultationType: type, problem: samasya })
                 });
-                if (!res.ok) throw new Error('Server error: ' + res.status);
+                backendOk = res.ok;
+            } catch (err) { backendOk = false; }
+            // Email notification to sejayurveda@gmail.com (FormSubmit) — first email needs a one-time activation click in that inbox.
+            try {
+                var mailRes = await fetch('https://formsubmit.co/ajax/sejayurveda@gmail.com', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                    body: JSON.stringify({ name: naam, phone: mobile, problem: samasya, consultationType: type, _subject: 'New patient lead — SEJ Ayurveda website' })
+                });
+                emailOk = mailRes.ok;
+            } catch (err) { emailOk = false; }
+            if (backendOk || emailOk) {
                 msg.textContent = 'Dhanyavaad! Aapki request mil gayi hai. Humari team jald hi aapko call/WhatsApp par contact karegi.';
                 msg.classList.add('success');
                 e.target.reset();
-            } catch (err) {
+            } else {
                 msg.textContent = 'Kuch galat ho gaya. Kripya dobara try karein ya WhatsApp par message karein: +91 98703 17940.';
                 msg.classList.add('error');
-            } finally {
-                btn.disabled = false;
-                btn.textContent = 'Consultation Book Karein';
             }
+            btn.disabled = false;
+            btn.textContent = 'Consultation Book Karein';
         });
     </script>
 
