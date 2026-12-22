@@ -1844,30 +1844,28 @@
             btn.disabled = true;
             btn.textContent = 'Bhej rahe hain...';
             // TODO(Sumit): price confirm karo - backend audio 300 / video 500 batata hai, verify nahi hua, isliye form me price nahi dikhaya.
-            var backendOk = false, emailOk = false;
-            try {
-                var res = await fetch('https://sej-ayurveda-backend.onrender.com/api/consultation', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ name: naam, phone: mobile, consultationType: type, problem: samasya })
-                });
-                backendOk = res.ok;
-            } catch (err) { backendOk = false; }
-            // Email notification to sejayurveda@gmail.com (FormSubmit) — first email needs a one-time activation click in that inbox.
-            try {
-                var mailRes = await fetch('https://formsubmit.co/ajax/sejayurveda@gmail.com', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-                    body: JSON.stringify({ name: naam, phone: mobile, problem: samasya, consultationType: type, _subject: 'New patient lead — SEJ Ayurveda website' })
-                });
-                emailOk = mailRes.ok;
-            } catch (err) { emailOk = false; }
+            // Dono raste ek saath try karte hain (backend + email), har ek ko 12 second ka time — jo atak jaye, uska wait nahi karte.
+            function postWithTimeout(url, options, ms) {
+                var ctrl = new AbortController();
+                var timer = setTimeout(function () { ctrl.abort(); }, ms);
+                options.signal = ctrl.signal;
+                return fetch(url, options).then(function (r) { clearTimeout(timer); return r.ok; }).catch(function () { clearTimeout(timer); return false; });
+            }
+            var lead = { name: naam, phone: mobile, consultationType: type, problem: samasya };
+            var results = await Promise.all([
+                postWithTimeout('https://sej-ayurveda-backend.onrender.com/api/consultation', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(lead) }, 12000),
+                // Email notification to sejayurveda@gmail.com (FormSubmit) — form-encoded, taaki browser ka preflight na atke. First email needs a one-time activation click in that inbox.
+                postWithTimeout('https://formsubmit.co/ajax/sejayurveda@gmail.com', { method: 'POST', body: new URLSearchParams({ name: naam, phone: mobile, problem: samasya, consultationType: type, _subject: 'New patient lead — SEJ Ayurveda website' }) }, 12000)
+            ]);
+            var backendOk = results[0], emailOk = results[1];
             if (backendOk || emailOk) {
                 msg.textContent = 'Dhanyavaad! Aapki request mil gayi hai. Humari team jald hi aapko call/WhatsApp par contact karegi.';
                 msg.classList.add('success');
                 e.target.reset();
             } else {
-                msg.textContent = 'Kuch galat ho gaya. Kripya dobara try karein ya WhatsApp par message karein: +91 98703 17940.';
+                // Dono raste fail — patient ki details WhatsApp par bhejne ka button dikhao, taaki lead khoye nahi.
+                var waText = 'Hello SEJ Ayurveda, I want a consultation. Name: ' + naam + ', Mobile: ' + mobile + ', Problem: ' + samasya + ', Consultation: ' + (type === 'video' ? 'Video Call' : 'Audio Call') + '.';
+                msg.innerHTML = 'Kuch galat ho gaya — form submit nahi hua. Aapki details WhatsApp par bhej dein, ek tap me:<br><a href="https://wa.me/919870317940?text=' + encodeURIComponent(waText) + '" target="_blank" rel="noopener" style="display:inline-block;margin-top:10px;padding:10px 18px;background:#25D366;color:#fff;border-radius:8px;text-decoration:none;font-weight:700">WhatsApp pe Bhejo</a>';
                 msg.classList.add('error');
             }
             btn.disabled = false;
